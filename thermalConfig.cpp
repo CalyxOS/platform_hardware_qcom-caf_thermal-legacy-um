@@ -87,7 +87,7 @@ namespace thermal {
 			TemperatureType::SKIN,
 			{ "xo-therm-adc" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
@@ -139,7 +139,7 @@ namespace thermal {
 			TemperatureType::SKIN,
 			{ "quiet-therm-adc" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
@@ -281,14 +281,14 @@ namespace thermal {
 
 	std::vector<std::string> cpu_sensors_bengal =
 	{
-		"cpuss-0",
-		"cpuss-1",
-		"cpuss-2",
-		"cpuss-2",
-		"cpu-1-0",
-		"cpu-1-1",
-		"cpu-1-2",
-		"cpu-1-3",
+		"cpuss-0-usr",
+		"cpuss-1-usr",
+		"cpuss-2-usr",
+		"cpuss-2-usr",
+		"cpu-1-0-usr",
+		"cpu-1-1-usr",
+		"cpu-1-2-usr",
+		"cpu-1-3-usr",
 	};
 
 	std::vector<struct target_therm_cfg> sensor_cfg_bengal =
@@ -303,7 +303,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpu" },
+			{ "gpu-usr" },
 			"GPU",
 			95000,
 			115000,
@@ -311,11 +311,19 @@ namespace thermal {
 		},
 		{
 			TemperatureType::SKIN,
-			{ "xo-therm" },
+			{ "xo-therm-usr" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
+		},
+		{
+			TemperatureType::BCL_VOLTAGE,
+			{ "pmi632-vbat-lvl0" },
+			"vbat",
+			3000,
+			2800,
+			false,
 		},
 		{
 			TemperatureType::BCL_CURRENT,
@@ -327,10 +335,10 @@ namespace thermal {
 		},
 		{
 			TemperatureType::BCL_PERCENTAGE,
-			{ "socd" },
-			"socd",
-			90,
-			99,
+			{ "soc" },
+			"soc",
+			10,
+			2,
 			false,
 		},
 	};
@@ -387,23 +395,11 @@ namespace thermal {
 		},
 	};
 
-	std::vector<std::string> cpu_sensors_khaje =
-	{
-		"cpuss-2",
-		"cpuss-2",
-		"cpuss-2",
-		"cpuss-2",
-		"cpu-1-0",
-		"cpu-1-1",
-		"cpu-1-2",
-		"cpu-1-3",
-	};
-
 	std::vector<struct target_therm_cfg> sensor_cfg_khaje =
 	{
 		{
 			TemperatureType::CPU,
-			cpu_sensors_khaje,
+			cpu_sensors_bengal,
 			"",
 			95000,
 			115000,
@@ -411,7 +407,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpu" },
+			{ "gpu-usr" },
 			"GPU",
 			95000,
 			115000,
@@ -419,15 +415,15 @@ namespace thermal {
 		},
 		{
 			TemperatureType::SKIN,
-			{ "xo-therm" },
+			{ "xo-therm-usr" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
 		{
 			TemperatureType::BCL_VOLTAGE,
-			{ "vbat" },
+			{ "pm7250b-vbat-lvl0" },
 			"vbat",
 			3000,
 			2800,
@@ -443,24 +439,24 @@ namespace thermal {
 		},
 		{
 			TemperatureType::BCL_PERCENTAGE,
-			{ "socd" },
-			"socd",
-			90,
-			99,
-			true,
+			{ "soc" },
+			"soc",
+			10,
+			2,
+			false,
 		},
 	};
 
 	std::vector<std::string> cpu_sensors_trinket =
 	{
-		"cpuss-0",
-		"cpuss-0",
-		"cpuss-0",
-		"cpuss-0",
-		"cpu-1-0",
-		"cpu-1-1",
-		"cpu-1-2",
-		"cpu-1-3",
+		"cpuss-0-usr",
+		"cpuss-0-usr",
+		"cpuss-0-usr",
+		"cpuss-0-usr",
+		"cpu-1-0-usr",
+		"cpu-1-1-usr",
+		"cpu-1-2-usr",
+		"cpu-1-3-usr",
 	};
 
 	std::vector<struct target_therm_cfg> sensor_cfg_trinket =
@@ -475,7 +471,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpu" },
+			{ "gpu-usr" },
 			"GPU",
 			95000,
 			115000,
@@ -483,15 +479,15 @@ namespace thermal {
 		},
 		{
 			TemperatureType::SKIN,
-			{ "xo-therm" },
+			{ "xo-therm-adc" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
 		{
 			TemperatureType::BCL_VOLTAGE,
-			{ "vbat" },
+			{ "pmi632-vbat-lvl0" },
 			"vbat",
 			3000,
 			2800,
@@ -507,11 +503,11 @@ namespace thermal {
 		},
 		{
 			TemperatureType::BCL_PERCENTAGE,
-			{ "socd" },
-			"socd",
-			90,
-			99,
-			true,
+			{ "soc" },
+			"soc",
+			10,
+			2,
+			false,
 		},
 	};
 
@@ -537,7 +533,7 @@ namespace thermal {
 			TemperatureType::SKIN,
 			{ "xo-therm-adc" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
@@ -667,23 +663,11 @@ namespace thermal {
 		},
 	};
 
-	std::vector<std::string> cpu_sensors_holi =
-	{
-		"cpu-0-0",
-		"cpu-0-1",
-		"cpu-0-2",
-		"cpu-0-3",
-		"cpu-0-4",
-		"cpu-0-5",
-		"cpu-1-0",
-		"cpu-1-2",
-	};
-
 	std::vector<struct target_therm_cfg> sensor_cfg_holi =
 	{
 		{
 			TemperatureType::CPU,
-			cpu_sensors_holi,
+			cpu_sensors_lito,
 			"",
 			95000,
 			115000,
@@ -691,7 +675,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpuss-0" },
+			{ "gpuss-0-usr" },
 			"gpu0",
 			95000,
 			115000,
@@ -699,7 +683,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpuss-1" },
+			{ "gpuss-1-usr" },
 			"gpu1",
 			95000,
 			115000,
@@ -707,9 +691,9 @@ namespace thermal {
 		},
 		{
 			TemperatureType::SKIN,
-			{ "quiet-therm" },
+			{ "quiet-therm-usr" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
@@ -1048,7 +1032,7 @@ namespace thermal {
 			TemperatureType::SKIN,
 			{ "quiet-therm-usr" },
 			"skin",
-			40000,
+			55000,
 			95000,
 			true,
 		},
